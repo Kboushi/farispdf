@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="100" x2="0" y2="924" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFF9F0"/>
+      <stop offset="1" stop-color="#FFE9D2"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#bg)"/>
+
+  <g fill="none" stroke="#1F2937" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">
+    <!-- flame -->
+    <path d="M512 378 C446 378 412 326 426 268 C439 214 490 188 550 126 C560 206 614 250 610 308 C606 350 564 378 512 378 Z" fill="#FFE1BF" stroke="#F97316"/>
+    <path d="M512 336 C480 334 464 306 476 278 C484 258 506 246 526 222 C540 256 556 272 554 296 C552 318 534 336 512 336 Z" fill="#FDBA74" stroke="none"/>
+
+    <!-- torch cup -->
+    <path d="M436 394 H588 L552 478 H472 Z" fill="#FFFDF9"/>
+    <path d="M454 436 H570" stroke-width="24"/>
+
+    <!-- handle -->
+    <path d="M480 478 L484 626 H540 L544 478 Z" fill="#FFFDF9"/>
+
+    <!-- wrist -->
+    <path d="M458 800 C462 836 464 856 466 878 C506 886 548 886 584 878 C588 856 590 836 592 798 Z" fill="#FFFDF9"/>
+
+    <!-- fist -->
+    <path d="M438 598 C462 584 580 582 606 596 C636 610 638 660 632 700 C630 740 624 782 596 804 C560 820 480 820 452 806 C430 792 424 766 428 740 L424 706 C398 700 390 660 402 628 C410 608 424 600 438 598 Z" fill="#FFFDF9"/>
+
+    <!-- thumb -->
+    <path d="M464 606 C468 648 478 688 500 716"/>
+
+    <!-- finger creases -->
+    <path d="M498 654 C540 646 590 646 630 656" stroke-width="24"/>
+    <path d="M494 718 C540 710 590 712 628 722" stroke-width="24"/>
+    <path d="M500 772 C540 766 580 768 612 778" stroke-width="24"/>
+  </g>
+</svg>

@@ -82,11 +82,11 @@ from PySide6.QtWidgets import (
 )
 
 from .i18n import (
-    DEFAULT_LANGUAGE,
     LANGUAGES,
     get_language,
     is_rtl,
     set_language,
+    system_language,
     t,
 )
 
@@ -3054,8 +3054,9 @@ class MainWindow(QMainWindow):
         self.settings = (
             settings if settings is not None else QSettings("FarisPDF", "FarisPDF")
         )
+        saved_language = str(self.settings.value("language", "") or "")
         set_language(
-            str(self.settings.value("language", DEFAULT_LANGUAGE) or DEFAULT_LANGUAGE)
+            saved_language if saved_language in LANGUAGES else system_language()
         )
         self._apply_layout_direction()
         self._default_style_name = QApplication.style().objectName()

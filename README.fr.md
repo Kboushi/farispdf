@@ -15,13 +15,15 @@ FarisPDF est un lecteur et éditeur de PDF pour macOS, développé avec Python, 
 - **Suppression des objets insérés :** cliquez sur une image, une signature ou une forme insérée avec l'outil Sélectionner, puis appuyez sur Suppr ou Retour arrière, ou utilisez le menu contextuel. Les dessins d'origine du PDF ne sont jamais modifiés.
 - **Gestion des pages :** insérer une page vierge, dupliquer, supprimer ou déplacer la page courante, extraire et exporter des pages.
 - **Sommaire et signets :** le sommaire intégré du PDF s'affiche directement ; s'il est absent, un sommaire est généré automatiquement à partir des titres des pages. Vous pouvez aussi ajouter des signets personnels enregistrés localement pour chaque fichier.
-- **Interface en six langues :** 简体中文, English, العربية (de droite à gauche), Deutsch, Français et Español.
+- **Interface en six langues :** 简体中文, English, العربية (de droite à gauche), Deutsch, Français et Español. Au premier lancement, FarisPDF utilise automatiquement la langue système de macOS si elle est prise en charge, sinon l'anglais ; toute langue choisie manuellement est mémorisée.
 
 ## Téléchargement et installation
 
 Télécharger la dernière version : [FarisPDF 0.1.0 pour Apple Silicon (arm64)](https://github.com/Kboushi/farispdf/releases/latest).
 
-1. Ouvrez `FarisPDF-0.1.0-arm64.dmg`.
+Invite d'installation en français : [FarisPDF-0.1.0-arm64-fr.dmg](https://github.com/Kboushi/farispdf/releases/latest/download/FarisPDF-0.1.0-arm64-fr.dmg). L'interface de l'application suit automatiquement la langue de macOS ; le choix du DMG modifie uniquement le texte affiché dans la fenêtre d'installation (autres langues : [English](https://github.com/Kboushi/farispdf/releases/latest/download/FarisPDF-0.1.0-arm64.dmg), [简体中文](https://github.com/Kboushi/farispdf/releases/latest/download/FarisPDF-0.1.0-arm64-zh.dmg), [العربية](https://github.com/Kboushi/farispdf/releases/latest/download/FarisPDF-0.1.0-arm64-ar.dmg), [Deutsch](https://github.com/Kboushi/farispdf/releases/latest/download/FarisPDF-0.1.0-arm64-de.dmg), [Español](https://github.com/Kboushi/farispdf/releases/latest/download/FarisPDF-0.1.0-arm64-es.dmg)).
+
+1. Ouvrez `FarisPDF-0.1.0-arm64-fr.dmg`.
 2. Faites glisser **FarisPDF** dans le dossier **Applications**, puis éjectez l'image disque.
 3. Lancez FarisPDF depuis Launchpad ou le dossier Applications.
 
@@ -41,7 +43,7 @@ uv run farispdf
 ./packaging/build_dmg.sh
 ```
 
-`uv` utilise automatiquement Python 3.15 comme indiqué dans `.python-version`. Le script de compilation génère `dist/FarisPDF-<version>-arm64.dmg`.
+`uv` utilise automatiquement Python 3.15 comme indiqué dans `.python-version`. Le script de compilation génère six DMG : `dist/FarisPDF-<version>-arm64.dmg` (invite en anglais) ainsi que les variantes localisées `-zh`, `-ar`, `-de`, `-fr` et `-es`.
 
 ## Structure du projet
 

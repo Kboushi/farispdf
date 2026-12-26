@@ -4,6 +4,8 @@ Each key maps to a tuple of strings in the order of ``LANGUAGE_ORDER``:
 Chinese, English, Arabic, German, French, Spanish.
 """
 
+from PySide6.QtCore import QLocale
+
 LANGUAGE_ORDER = ("zh", "en", "ar", "de", "fr", "es")
 
 LANGUAGES: dict[str, str] = {
@@ -15,7 +17,7 @@ LANGUAGES: dict[str, str] = {
     "es": "Español",
 }
 
-DEFAULT_LANGUAGE = "zh"
+DEFAULT_LANGUAGE = "en"
 RTL_LANGUAGES = frozenset({"ar"})
 
 _STRINGS: dict[str, tuple[str, str, str, str, str, str]] = {
@@ -1155,6 +1157,16 @@ def set_language(code: str) -> str:
     value = str(code or "")
     _current_language = value if value in LANGUAGES else DEFAULT_LANGUAGE
     return _current_language
+
+
+def system_language(locale: QLocale | None = None) -> str:
+    locales = [locale] if locale is not None else [QLocale(), QLocale.system()]
+    for loc in locales:
+        for name in loc.uiLanguages():
+            code = str(name).replace("_", "-").split("-")[0].lower()
+            if code in LANGUAGES:
+                return code
+    return DEFAULT_LANGUAGE
 
 
 def is_rtl(language: str | None = None) -> bool:

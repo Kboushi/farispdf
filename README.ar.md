@@ -15,13 +15,15 @@ FarisPDF هو تطبيق macOS لقراءة ملفات PDF وتحريرها، م
 - **حذف العناصر المضافة:** انقر على الصورة أو التوقيع أو الشكل المضاف بأداة التحديد ثم اضغط Delete أو Backspace، أو استخدم قائمة النقر بزر الماوس الأيمن. لا يتم تعديل الرسومات الأصلية في ملف PDF.
 - **إدارة الصفحات:** إدراج صفحة فارغة، وتكرار الصفحة الحالية أو حذفها أو تحريكها لأعلى أو لأسفل، واستخراج الصفحات وتصديرها.
 - **المخطط والعلامات المرجعية:** يتم عرض المخطط المضمّن في ملف PDF مباشرةً؛ وإذا لم يوجد مخطط، يتم إنشاؤه تلقائيًا من عناوين الصفحات. يمكنك أيضًا إضافة علامات مرجعية شخصية تُحفظ محليًا لكل ملف.
-- **واجهة بست لغات:** 简体中文 وEnglish والعربية (من اليمين إلى اليسار) وDeutsch وFrançais وEspañol.
+- **واجهة بست لغات:** 简体中文 وEnglish والعربية (من اليمين إلى اليسار) وDeutsch وFrançais وEspañol. عند التشغيل الأول يختار FarisPDF لغة واجهة macOS تلقائيًا إذا كانت مدعومة، وإلا يستخدم الإنجليزية؛ ويتم حفظ أي لغة تختارها يدويًا.
 
 ## التنزيل والتثبيت
 
 نزّل أحدث إصدار: [FarisPDF 0.1.0 لأجهزة Apple Silicon (arm64)](https://github.com/Kboushi/farispdf/releases/latest).
 
-1. افتح الملف `FarisPDF-0.1.0-arm64.dmg`.
+نسخة التثبيت بالعربية: [FarisPDF-0.1.0-arm64-ar.dmg](https://github.com/Kboushi/farispdf/releases/latest/download/FarisPDF-0.1.0-arm64-ar.dmg). تتبع واجهة التطبيق لغة نظام macOS تلقائيًا؛ اختيار ملف DMG يغيّر فقط نص تعليمات نافذة التثبيت (لغات أخرى: [English](https://github.com/Kboushi/farispdf/releases/latest/download/FarisPDF-0.1.0-arm64.dmg)، [简体中文](https://github.com/Kboushi/farispdf/releases/latest/download/FarisPDF-0.1.0-arm64-zh.dmg)، [Deutsch](https://github.com/Kboushi/farispdf/releases/latest/download/FarisPDF-0.1.0-arm64-de.dmg)، [Français](https://github.com/Kboushi/farispdf/releases/latest/download/FarisPDF-0.1.0-arm64-fr.dmg)، [Español](https://github.com/Kboushi/farispdf/releases/latest/download/FarisPDF-0.1.0-arm64-es.dmg)).
+
+1. افتح الملف `FarisPDF-0.1.0-arm64-ar.dmg`.
 2. اسحب **FarisPDF** إلى مجلد **Applications** ثم أخرج صورة القرص.
 3. افتح FarisPDF من Launchpad أو من مجلد التطبيقات.
 
@@ -41,7 +43,7 @@ uv run farispdf
 ./packaging/build_dmg.sh
 ```
 
-يستخدم `uv` تلقائيًا إصدار Python 3.15 المحدد في `.python-version`. يُنشئ سكربت البناء الملف `dist/FarisPDF-<version>-arm64.dmg`.
+يستخدم `uv` تلقائيًا إصدار Python 3.15 المحدد في `.python-version`. يُنشئ سكربت البناء ستة ملفات DMG: `dist/FarisPDF-<version>-arm64.dmg` (تعليمات إنجليزية) والنسخ المترجمة `-zh` و`-ar` و`-de` و`-fr` و`-es`.
 
 ## بنية المشروع
 

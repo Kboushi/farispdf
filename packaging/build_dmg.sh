@@ -16,7 +16,8 @@ ICONSET="$BUILD/icon.iconset"
 ICON="$BUILD/icon.icns"
 STAGE="$BUILD/dmg"
 RW_DMG="$BUILD/$APP_NAME-rw.dmg"
-DMG="$DIST/$APP_NAME-$VERSION-$ARCH.dmg"
+BG_ROOT="$BUILD/dmg_bg"
+DMG_LANGS=(en zh ar de fr es)
 
 for tool in uv sips iconutil tiffutil hdiutil codesign osascript /usr/libexec/PlistBuddy; do
   if ! command -v "$tool" >/dev/null 2>&1; then
@@ -31,8 +32,15 @@ if [ -d "/Volumes/$APP_NAME" ]; then
 fi
 
 echo "==> 清理旧构建产物"
-rm -rf "$ICONSET" "$ICON" "$STAGE" "$BUILD/pyinstaller" "$BUILD/dmg_bg"
-rm -rf "$DIST/$APP_NAME.app" "$DMG" "$RW_DMG"
+rm -rf "$ICONSET" "$ICON" "$STAGE" "$BUILD/pyinstaller" "$BG_ROOT"
+rm -rf "$DIST/$APP_NAME.app" "$RW_DMG"
+for lang in $DMG_LANGS; do
+  if [ "$lang" = "en" ]; then
+    rm -f "$DIST/$APP_NAME-$VERSION-$ARCH.dmg"
+  else
+    rm -f "$DIST/$APP_NAME-$VERSION-$ARCH-$lang.dmg"
+  fi
+done
 mkdir -p "$ICONSET" "$DIST" "$STAGE/.background"
 
 echo "==> 生成应用图标 icon.icns"
@@ -67,22 +75,34 @@ echo "==> 写入版本号 $VERSION 并重新签名"
 codesign --force --deep -s - "$APP"
 codesign --verify --deep --strict "$APP"
 
-echo "==> 准备 DMG 内容"
+echo "==> 准备 DMG 内容与六种语言背景"
 cp -R "$APP" "$STAGE/$APP_NAME.app"
 ln -s /Applications "$STAGE/Applications"
-QT_QPA_PLATFORM=offscreen uv run python "$ROOT/packaging/make_dmg_background.py" "$BUILD/dmg_bg"
-tiffutil -cathidpicheck "$BUILD/dmg_bg/background.png" "$BUILD/dmg_bg/background@2x.png" \
-  -out "$STAGE/.background/background.tiff" >/dev/null
-rm -rf "$BUILD/dmg_bg"
+QT_QPA_PLATFORM=offscreen uv run python "$ROOT/packaging/make_dmg_background.py" "$BG_ROOT"
 
-echo "==> 生成可读写 DMG 并设置 Finder 窗口布局"
-hdiutil create -volname "$APP_NAME" -srcfolder "$STAGE" -ov -format UDRW -fs HFS+ "$RW_DMG" >/dev/null
-MOUNT_DIR="$(hdiutil attach -noverify -noautoopen -readwrite "$RW_DMG" | tail -1 | awk -F'\t' '{print $NF}')"
-if [ ! -d "$MOUNT_DIR" ]; then
-  echo "挂载 DMG 失败：$MOUNT_DIR" >&2
-  exit 1
-fi
-if ! osascript <<APPLESCRIPT
+echo "==> 生成六种语言的 DMG"
+for lang in $DMG_LANGS; do
+  if [ "$lang" = "en" ]; then
+    DMG="$DIST/$APP_NAME-$VERSION-$ARCH.dmg"
+  else
+    DMG="$DIST/$APP_NAME-$VERSION-$ARCH-$lang.dmg"
+  fi
+
+  echo
+  echo "---- [$lang] $(basename "$DMG") ----"
+  rm -f "$STAGE/.background/background.tiff"
+  tiffutil -cathidpicheck "$BG_ROOT/$lang/background.png" "$BG_ROOT/$lang/background@2x.png" \
+    -out "$STAGE/.background/background.tiff" >/dev/null
+
+  echo "==> 生成可读写 DMG 并设置 Finder 窗口布局"
+  rm -f "$RW_DMG"
+  hdiutil create -volname "$APP_NAME" -srcfolder "$STAGE" -ov -format UDRW -fs HFS+ "$RW_DMG" >/dev/null
+  MOUNT_DIR="$(hdiutil attach -noverify -noautoopen -readwrite "$RW_DMG" | tail -1 | awk -F'\t' '{print $NF}')"
+  if [ ! -d "$MOUNT_DIR" ]; then
+    echo "挂载 DMG 失败：$MOUNT_DIR" >&2
+    exit 1
+  fi
+  if ! osascript <<APPLESCRIPT
 tell application "Finder"
   tell disk "$APP_NAME"
     open
@@ -102,22 +122,31 @@ tell application "Finder"
   end tell
 end tell
 APPLESCRIPT
-then
-  hdiutil detach "$MOUNT_DIR" -force >/dev/null 2>&1 || true
-  echo "设置 Finder 窗口布局失败（需要允许终端/当前程序控制 Finder）。" >&2
-  exit 1
-fi
-sleep 1
-if ! hdiutil detach "$MOUNT_DIR" >/dev/null 2>&1; then
-  sleep 2
-  hdiutil detach "$MOUNT_DIR" -force >/dev/null
-fi
+  then
+    hdiutil detach "$MOUNT_DIR" -force >/dev/null 2>&1 || true
+    echo "设置 Finder 窗口布局失败（需要允许终端/当前程序控制 Finder）。" >&2
+    exit 1
+  fi
+  sleep 1
+  if ! hdiutil detach "$MOUNT_DIR" >/dev/null 2>&1; then
+    sleep 2
+    hdiutil detach "$MOUNT_DIR" -force >/dev/null
+  fi
 
-echo "==> 压缩为只读 DMG：$DMG"
-hdiutil convert "$RW_DMG" -format UDZO -imagekey zlib-level=9 -o "$DMG" >/dev/null
-rm -f "$RW_DMG"
+  echo "==> 压缩为只读 DMG：$DMG"
+  hdiutil convert "$RW_DMG" -format UDZO -imagekey zlib-level=9 -o "$DMG" >/dev/null
+  rm -f "$RW_DMG"
+done
+rm -rf "$BG_ROOT"
 
 echo
 echo "构建完成："
-ls -lh "$DMG"
-echo "SHA-256：$(shasum -a 256 "$DMG" | awk '{print $1}')"
+for lang in $DMG_LANGS; do
+  if [ "$lang" = "en" ]; then
+    DMG="$DIST/$APP_NAME-$VERSION-$ARCH.dmg"
+  else
+    DMG="$DIST/$APP_NAME-$VERSION-$ARCH-$lang.dmg"
+  fi
+  ls -lh "$DMG"
+  echo "SHA-256（$lang）：$(shasum -a 256 "$DMG" | awk '{print $1}')"
+done

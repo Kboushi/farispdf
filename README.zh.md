@@ -25,7 +25,7 @@ FarisPDF 是一款使用 Python、PySide6 和 PyMuPDF 开发的 macOS PDF 阅读
 2. 将 **FarisPDF** 拖到 **Applications（应用程序）** 文件夹，然后推出磁盘映像。
 3. 从「启动台」或「应用程序」打开 FarisPDF。
 
-如果首次打开提示「无法验证开发者」，请在 FarisPDF 上点右键并选择 **打开**，或执行：
+如果首次打开出现 **“Apple could not verify ‘FarisPDF’ is free of malware…”** 之类的提示，请点 **Done**（不要点 **Move to Trash**）。这是因为应用使用临时签名、未经过 Apple 公证，并不是检测到病毒。把 FarisPDF 放进「应用程序」后，在终端执行下面的命令去除隔离属性，然后重新打开应用即可：
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/FarisPDF.app

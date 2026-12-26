@@ -25,7 +25,7 @@ Descargar la última versión: [FarisPDF 0.1.0 para Apple Silicon (arm64)](https
 2. Arrastra **FarisPDF** a la carpeta **Aplicaciones** y expulsa la imagen de disco.
 3. Abre FarisPDF desde Launchpad o desde la carpeta Aplicaciones.
 
-Si macOS bloquea el primer inicio por ser de un desarrollador no verificado, haz clic derecho en FarisPDF y elige **Abrir**, o ejecuta:
+Si macOS muestra una advertencia como **«Apple could not verify “FarisPDF” is free of malware…»**, haz clic en **Done** (no hagas clic en **Move to Trash**). Esto ocurre porque la app solo tiene firma ad-hoc y no está notarizada por Apple, no porque se haya detectado malware. Después de mover FarisPDF a Aplicaciones, ejecuta el siguiente comando en Terminal para quitar el atributo de cuarentena y vuelve a abrir la app:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/FarisPDF.app

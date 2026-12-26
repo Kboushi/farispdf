@@ -25,7 +25,7 @@ FarisPDF هو تطبيق macOS لقراءة ملفات PDF وتحريرها، م
 2. اسحب **FarisPDF** إلى مجلد **Applications** ثم أخرج صورة القرص.
 3. افتح FarisPDF من Launchpad أو من مجلد التطبيقات.
 
-إذا منع macOS التشغيل لأول مرة بسبب عدم التحقق من المطور، فانقر بزر الماوس الأيمن على FarisPDF واختر **فتح**، أو نفّذ الأمر التالي:
+إذا ظهرت رسالة مثل **«Apple could not verify ‘FarisPDF’ is free of malware…»**، فانقر على **Done** (ولا تنقر على **Move to Trash**). يحدث ذلك لأن التطبيق موقّع بشكل مؤقت (ad-hoc) وغير موثّق من Apple، وليس بسبب اكتشاف برامج ضارة. بعد وضع FarisPDF في مجلد Applications، نفّذ الأمر التالي في Terminal لإزالة سمة الحجر الصحي، ثم أعد فتح التطبيق:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/FarisPDF.app

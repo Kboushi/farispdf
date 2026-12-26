@@ -6,7 +6,8 @@ FarisPDF 是标准的 macOS 应用：安装就是把 FarisPDF.app 放进「应�
 打包在 FarisPDF.app 内部，所以不需要另外安装 Python 或任何其他软件。
 
 1. 安装（和安装 VS Code 一样）
-   双击打开 FarisPDF-*.dmg，按住 FarisPDF 拖到右边的 Applications 文件夹上松开。
+   双击打开 FarisPDF-*.dmg（安装窗口中的提示文字为英文，软件界面会自动跟随系统语言），
+   按住 FarisPDF 拖到右边的 Applications 文件夹上松开。
    系统会自动把应用复制到 /Applications/FarisPDF.app，安装完成。
    之后点 DMG 窗口右上角的「推出」按钮（或按 ⌘E）即可。
 

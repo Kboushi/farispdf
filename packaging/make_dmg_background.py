@@ -1,4 +1,4 @@
-"""Render localized DMG window backgrounds (gradient + hand-drawn arrow + prompt)."""
+"""Render the DMG window background (gradient + hand-drawn arrow + English prompt)."""
 
 import sys
 from pathlib import Path
@@ -13,15 +13,7 @@ WIDTH = 1200
 HEIGHT = 800
 DPI_72 = 2835
 
-LANGUAGE_ORDER = ("en", "zh", "ar", "de", "fr", "es")
-PROMPTS = {
-    "en": "Drag FarisPDF to Applications to install",
-    "zh": "拖到 Applications 文件夹即可安装",
-    "ar": "اسحب FarisPDF إلى مجلد التطبيقات للتثبيت",
-    "de": "FarisPDF in den Ordner „Programme“ ziehen",
-    "fr": "Glissez FarisPDF dans Applications pour installer",
-    "es": "Arrastra FarisPDF a Aplicaciones para instalar",
-}
+PROMPT = "Drag FarisPDF to Applications to install"
 
 SVG = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}">
   <defs>
@@ -51,7 +43,7 @@ SVG = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGH
 """
 
 
-def render(language: str, scale: int, out: Path) -> None:
+def render(scale: int, out: Path) -> None:
     renderer = QSvgRenderer(QByteArray(SVG.encode("utf-8")))
     image = QImage(
         WIDTH * scale, HEIGHT * scale, QImage.Format.Format_ARGB32_Premultiplied
@@ -65,18 +57,15 @@ def render(language: str, scale: int, out: Path) -> None:
     renderer.render(painter, QRectF(0, 0, WIDTH, HEIGHT))
 
     font = QFont()
-    font.setFamilies(["PingFang SC", "Helvetica Neue", "Geeza Pro", "Arial"])
+    font.setFamilies(["Helvetica Neue", "Arial"])
     font.setPixelSize(15)
-    if language != "ar":
-        font.setLetterSpacing(QFont.SpacingType.AbsoluteSpacing, 0.8)
-    else:
-        painter.setLayoutDirection(Qt.LayoutDirection.RightToLeft)
+    font.setLetterSpacing(QFont.SpacingType.AbsoluteSpacing, 0.8)
     painter.setFont(font)
     painter.setPen(QColor("#5f8bab"))
     painter.drawText(
         QRectF(20, 294, 620, 38),
         Qt.AlignmentFlag.AlignCenter,
-        PROMPTS[language],
+        PROMPT,
     )
     painter.end()
     # Finder draws 96-DPI images at 72/96 scale; write 72 DPI so it maps 1:1 to points.
@@ -88,16 +77,11 @@ def render(language: str, scale: int, out: Path) -> None:
 def main() -> None:
     app = QGuiApplication.instance() or QGuiApplication(sys.argv)
     if len(sys.argv) < 2:
-        raise SystemExit("usage: make_dmg_background.py OUT_DIR [LANG ...]")
-    out_root = Path(sys.argv[1])
-    languages = sys.argv[2:] or list(LANGUAGE_ORDER)
-    for language in languages:
-        if language not in PROMPTS:
-            raise SystemExit(f"unsupported language: {language}")
-        out_dir = out_root / language
-        out_dir.mkdir(parents=True, exist_ok=True)
-        render(language, 1, out_dir / "background.png")
-        render(language, 2, out_dir / "background@2x.png")
+        raise SystemExit("usage: make_dmg_background.py OUT_DIR")
+    out_dir = Path(sys.argv[1])
+    out_dir.mkdir(parents=True, exist_ok=True)
+    render(1, out_dir / "background.png")
+    render(2, out_dir / "background@2x.png")
 
 
 if __name__ == "__main__":

@@ -21,9 +21,9 @@ FarisPDF هو تطبيق macOS لقراءة ملفات PDF وتحريرها، م
 
 نزّل أحدث إصدار: [FarisPDF 0.1.0 لأجهزة Apple Silicon (arm64)](https://github.com/Kboushi/farispdf/releases/latest).
 
-نسخة التثبيت بالعربية: [FarisPDF-0.1.0-arm64-ar.dmg](https://github.com/Kboushi/farispdf/releases/latest/download/FarisPDF-0.1.0-arm64-ar.dmg). تتبع واجهة التطبيق لغة نظام macOS تلقائيًا؛ اختيار ملف DMG يغيّر فقط نص تعليمات نافذة التثبيت (لغات أخرى: [English](https://github.com/Kboushi/farispdf/releases/latest/download/FarisPDF-0.1.0-arm64.dmg)، [简体中文](https://github.com/Kboushi/farispdf/releases/latest/download/FarisPDF-0.1.0-arm64-zh.dmg)، [Deutsch](https://github.com/Kboushi/farispdf/releases/latest/download/FarisPDF-0.1.0-arm64-de.dmg)، [Français](https://github.com/Kboushi/farispdf/releases/latest/download/FarisPDF-0.1.0-arm64-fr.dmg)، [Español](https://github.com/Kboushi/farispdf/releases/latest/download/FarisPDF-0.1.0-arm64-es.dmg)).
+يتوفر ملف تثبيت DMG واحد بنص إنجليزي في نافذة التثبيت. تتبع واجهة التطبيق لغة نظام macOS تلقائيًا، ويمكنك أيضًا تبديل اللغة من قائمة اللغة.
 
-1. افتح الملف `FarisPDF-0.1.0-arm64-ar.dmg`.
+1. افتح الملف `FarisPDF-0.1.0-arm64.dmg`.
 2. اسحب **FarisPDF** إلى مجلد **Applications** ثم أخرج صورة القرص.
 3. افتح FarisPDF من Launchpad أو من مجلد التطبيقات.
 
@@ -43,7 +43,7 @@ uv run farispdf
 ./packaging/build_dmg.sh
 ```
 
-يستخدم `uv` تلقائيًا إصدار Python 3.15 المحدد في `.python-version`. يُنشئ سكربت البناء ستة ملفات DMG: `dist/FarisPDF-<version>-arm64.dmg` (تعليمات إنجليزية) والنسخ المترجمة `-zh` و`-ar` و`-de` و`-fr` و`-es`.
+يستخدم `uv` تلقائيًا إصدار Python 3.15 المحدد في `.python-version`. يُنشئ سكربت البناء الملف `dist/FarisPDF-<version>-arm64.dmg`.
 
 ## بنية المشروع
 

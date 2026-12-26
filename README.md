@@ -21,7 +21,7 @@ FarisPDF is a macOS PDF viewer and editor built with Python, PySide6, and PyMuPD
 
 Download the latest release: [FarisPDF 0.1.0 for Apple Silicon (arm64)](https://github.com/Kboushi/farispdf/releases/latest).
 
-English installer: [FarisPDF-0.1.0-arm64.dmg](https://github.com/Kboushi/farispdf/releases/latest/download/FarisPDF-0.1.0-arm64.dmg). Localized installer prompts are also available: [简体中文](https://github.com/Kboushi/farispdf/releases/latest/download/FarisPDF-0.1.0-arm64-zh.dmg), [العربية](https://github.com/Kboushi/farispdf/releases/latest/download/FarisPDF-0.1.0-arm64-ar.dmg), [Deutsch](https://github.com/Kboushi/farispdf/releases/latest/download/FarisPDF-0.1.0-arm64-de.dmg), [Français](https://github.com/Kboushi/farispdf/releases/latest/download/FarisPDF-0.1.0-arm64-fr.dmg), [Español](https://github.com/Kboushi/farispdf/releases/latest/download/FarisPDF-0.1.0-arm64-es.dmg). The app interface automatically follows your macOS language; the DMG choice only changes the prompt shown in the installer window.
+There is one installer DMG, with an English prompt in the installation window. The app interface automatically follows your macOS language; you can also switch languages from View → Language.
 
 1. Open `FarisPDF-0.1.0-arm64.dmg`.
 2. Drag **FarisPDF** into the **Applications** folder, then eject the disk image.
@@ -43,7 +43,7 @@ uv run farispdf
 ./packaging/build_dmg.sh
 ```
 
-`uv` automatically uses Python 3.15 as specified in `.python-version`. The build script generates six DMGs: `dist/FarisPDF-<version>-arm64.dmg` (English prompt) and the localized variants `-zh`, `-ar`, `-de`, `-fr`, `-es`.
+`uv` automatically uses Python 3.15 as specified in `.python-version`. The build script generates `dist/FarisPDF-<version>-arm64.dmg`.
 
 ## Project layout
 

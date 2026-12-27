@@ -2,11 +2,11 @@
 
 [English](README.md) | [简体中文](README.zh.md) | **العربية** | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md)
 
-<img src="src/farispdf/assets/icon.png" width="120" alt="أيقونة FarisPDF">
+<img src="https://kboushi.github.io/farispdf/images/icon.png" width="120" alt="أيقونة FarisPDF">
 
 FarisPDF هو تطبيق macOS لقراءة ملفات PDF وتحريرها، مبني باستخدام Python وPySide6 وPyMuPDF. يعمل أصلاً على أجهزة Mac المزودة بشرائح Apple Silicon، ويوفر واجهة كاملة بست لغات.
 
-![النافذة الرئيسية لتطبيق FarisPDF](docs/screenshot.png)
+![النافذة الرئيسية لتطبيق FarisPDF](https://kboushi.github.io/farispdf/screenshot.png)
 
 ## الميزات
 

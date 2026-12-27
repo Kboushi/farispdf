@@ -2,11 +2,11 @@
 
 [English](README.md) | **简体中文** | [العربية](README.ar.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md)
 
-<img src="src/farispdf/assets/icon.png" width="120" alt="FarisPDF 图标">
+<img src="https://kboushi.github.io/farispdf/images/icon.png" width="120" alt="FarisPDF 图标">
 
 FarisPDF 是一款使用 Python、PySide6 和 PyMuPDF 开发的 macOS PDF 阅读与编辑软件，原生支持 Apple Silicon 芯片，并提供六种语言的完整界面。
 
-![FarisPDF 主界面](docs/screenshot.png)
+![FarisPDF 主界面](https://kboushi.github.io/farispdf/screenshot.png)
 
 ## 功能
 

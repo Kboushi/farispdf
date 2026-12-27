@@ -2,11 +2,11 @@
 
 [English](README.md) | [简体中文](README.zh.md) | [العربية](README.ar.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | **Español**
 
-<img src="src/farispdf/assets/icon.png" width="120" alt="Icono de FarisPDF">
+<img src="https://kboushi.github.io/farispdf/images/icon.png" width="120" alt="Icono de FarisPDF">
 
 FarisPDF es un visor y editor de PDF para macOS, desarrollado con Python, PySide6 y PyMuPDF. Funciona de forma nativa en Mac con Apple Silicon y ofrece una interfaz completa en seis idiomas.
 
-![Ventana principal de FarisPDF](docs/screenshot.png)
+![Ventana principal de FarisPDF](https://kboushi.github.io/farispdf/screenshot.png)
 
 ## Funciones
 
